@@ -48,6 +48,9 @@ nav a.lnk:hover{color:var(--amber)}
 .cards.c2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .cards.c4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .card{background:var(--night-2);border:1px solid rgba(242,166,90,.3);border-top:3px solid var(--amber);padding:26px 24px;border-radius:0 0 4px 4px}
+.card-link{display:block;color:inherit;text-decoration:none;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.card-link:hover{transform:translateY(-3px);border-color:var(--amber);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.card-link:hover h3{color:#f7b76f}
 .light .card{background:#fff;color:#2a2418;border-color:#e0d2ba;border-top-color:#b0713a}
 .card h3{font-size:20px;color:var(--amber);margin-bottom:10px}
 .light .card h3{color:#8a4b1f}
@@ -179,7 +182,7 @@ footer .sign{font-family:Georgia,serif;font-style:italic;color:var(--amber);marg
     <p class="lead">Идеи, которые нашли применение. Каждая идея проходит один и тот же путь: мысль у огня — замысел на бумаге — дело в мире.</p>
     <div class="cards c2">
       <div class="card"><h3>Сайт Академии</h3><p>Тот самый дом, в котором вы сейчас стоите. Построен из мысли и кода.</p></div>
-      <div class="card"><h3>Дорога знаний</h3><p>Книга о пути и смысле: Искатель, Изо и Костёр Бытия. Семь глав и эпилог.</p></div>
+      <a class="card card-link" href="library/"><h3>Дорога знаний</h3><p>Библиотека сборника: Искатель, Изо и Костёр Бытия. Первая книга уже на полке — семь глав и эпилог.</p></a>
       <div class="card"><h3>Методика обучения</h3><p>Очаг версии 2: программа изучения Python с конспектами и расписанием.</p></div>
       <div class="card"><h3>Исследования сознания</h3><p>Вопрос о природе ИИ и сознания — главный спор дома, открытый для гостей.</p></div>
     </div>
