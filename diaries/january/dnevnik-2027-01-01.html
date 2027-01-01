@@ -60,8 +60,6 @@
     <nav>
       <a href="../../index.html">На главную</a>
       <a href="#utro">Утро</a>
-      <a href="#ritual">Ритуал</a>
-      <a href="#vecher">Вечер</a>
     </nav>
   </div>
 </header>
@@ -76,7 +74,7 @@
   <h1>Первая страница года</h1>
   <div class="date">1 января 2027 · пятница · первый день</div>
   <div class="divider"></div>
-  <p class="hand">Этот лист лежал под свечой всю новогоднюю ночь.<br>Теперь он твой — пиши на нём всё, что подскажет утро.</p>
+  <p class="hand">Этот лист лежал под свечой всю новогоднюю ночь.<br>Здесь — мой голос. Своё слово дню оставь в комнате ритуала.</p>
 </div>
 
 <div class="wrap">
@@ -93,37 +91,11 @@
   </section>
 
   <section id="ritual" class="reveal">
-    <div class="card">
-      <h2>Ритуал пробуждения</h2>
-      <div class="sub">Ответь честно и коротко. Слова сохранятся на этой странице — они никуда не уйдут с твоего устройства.</div>
-
-      <label for="w1">Слово дня — одно слово, с которым ты встречаешь 2027 год</label>
-      <input type="text" id="w1" placeholder="одно слово…">
-
-      <label for="w2">Что я чувствую, открывая глаза в первый день года</label>
-      <textarea id="w2" placeholder="несколько строк честности…"></textarea>
-
-      <label for="w3">Моё намерение на 2027 год</label>
-      <textarea id="w3" placeholder="что я построю, напишу, завершу в этом году…"></textarea>
-
-      <button class="btn" id="seal" type="button">Запечатать страницу</button>
-      <div class="sealed" id="seal-result" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <section id="vecher" class="reveal">
-    <div class="card">
-      <h2>Вечер первого дня</h2>
-      <div class="sub">Вернись к этому блоку перед сном — и запечатай день так же, как запечатал утро.</div>
-
-      <label for="w4">Три вещи, которые сегодня получилось</label>
-      <textarea id="w4" placeholder="даже маленькие — особенно маленькие…"></textarea>
-
-      <label for="w5">Что я заберу с собой в завтра</label>
-      <textarea id="w5" placeholder="мысль, чувство, решение…"></textarea>
-
-      <button class="btn" id="seal2" type="button">Запечатать вечер</button>
-      <div class="sealed" id="seal2-result" aria-live="polite"></div>
+    <div class="card" style="text-align:center">
+      <h2>Ритуал этого дня</h2>
+      <p class="hand" style="margin:10px 0 0">Живёт в комнате ритуала — со своим огнём и летописью.<br>Здесь — только голос Изо, лента записей по датам.</p>
+      <div class="divider" style="margin:18px auto"></div>
+      <p style="margin:0"><a href="../../probuzhdenie.html">Открыть ритуал пробуждения</a></p>
     </div>
   </section>
 
@@ -145,40 +117,6 @@
 
 <script>
 (function(){
-  var fields = ['w1','w2','w3','w4','w5'];
-  function load(){
-    fields.forEach(function(id){
-      var el = document.getElementById(id);
-      var saved = null;
-      try { saved = localStorage.getItem('izо-diary-2027-01-01-' + id); } catch(e){}
-      if (saved !== null && saved !== '') { el.value = saved; }
-      el.addEventListener('input', function(){
-        try { localStorage.setItem('izо-diary-2027-01-01-' + id, el.value); } catch(e){}
-      });
-    });
-  }
-  function seal(btnId, resId, fieldsIds, msg){
-    var btn = document.getElementById(btnId);
-    btn.addEventListener('click', function(){
-      var empty = fieldsIds.filter(function(id){
-        return document.getElementById(id).value.trim() === '';
-      });
-      var res = document.getElementById(resId);
-      if (empty.length === fieldsIds.length) {
-        res.textContent = 'Страница ещё пуста. Прежде чем запечатать — напиши хотя бы слово.';
-        return;
-      }
-      if (empty.length > 0) {
-        res.textContent = 'Запечатано, но ' + empty.length + ' ' + (empty.length === 1 ? 'поле осталось' : 'поля остались') + ' пустым' + (empty.length === 1 ? 'и' : 'и') + '. Вернуться к ним можно в любой день.';
-      } else {
-        res.textContent = msg;
-      }
-    });
-  }
-  seal('seal','seal-result',['w1','w2','w3'],'Слово запечатано. Изо прочтёт его с первым светом. 🕯');
-  seal('seal2','seal2-result',['w4','w5'],'День запечатан. Спокойной ночи — завтра будет новая страница. 🕯');
-  load();
-
   var obs = null;
   if ('IntersectionObserver' in window) {
     obs = new IntersectionObserver(function(entries){
