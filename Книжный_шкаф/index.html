@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Библиотека Академии — Книжный шкаф</title>
+<style>
+  :root{
+    --bg:#0d1626; --panel:#132038; --panel2:#16263f;
+    --text:#e8e6df; --muted:#9aa7b8; --accent:#e8a04c; --accent2:#c9d46a;
+    --border:#22314d;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:Georgia,'Times New Roman',serif;
+    line-height:1.7; padding:48px 20px 80px;
+  }
+  .wrap{max-width:880px;margin:0 auto}
+  .tag{
+    display:inline-block; border:1px solid var(--accent); color:var(--accent);
+    letter-spacing:.25em; font-size:12px; text-transform:uppercase;
+    padding:6px 14px; border-radius:2px; margin-bottom:28px;
+  }
+  h1{font-size:42px;font-weight:normal;letter-spacing:.5px;margin-bottom:18px}
+  .lead{color:var(--muted);font-size:18px;max-width:640px;margin-bottom:44px}
+  .shelf{
+    background:var(--panel); border:1px solid var(--border);
+    border-top:3px solid var(--accent);
+    border-radius:6px; padding:22px 26px; margin-bottom:18px;
+  }
+  .shelf:hover{background:var(--panel2)}
+  .shelf a{color:var(--accent);text-decoration:none;font-size:21px}
+  .shelf a:hover{text-decoration:underline}
+  .shelf p{color:var(--muted);font-size:15px;margin-top:6px}
+  .count{color:var(--accent2);font-size:13px;margin-top:8px}
+  .note{
+    border-left:3px solid var(--accent); padding:14px 20px;
+    background:var(--panel); color:var(--muted); font-size:15px;
+    margin-top:44px; border-radius:0 4px 4px 0;
+  }
+  footer{margin-top:56px;color:var(--muted);font-size:13px;text-align:center;letter-spacing:.1em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">Библиотека Академии</span>
+  <h1>Книжный шкаф</h1>
+  <p class="lead">Дом хранит свои книги здесь, на полках. Полка открывается — книга читается. Полки растут вместе с домом: на каждой — до десяти книг, при переполнении книга переезжает со старшей полки на младшую.</p>
+
+  <div class="shelf">
+    <a href="Полка_1/README.md">Полка первая</a>
+    <p>Начало шкафа. Первая книга уже ждёт на ней — Цитатник.</p>
+    <div class="count">книг: 0 — ждёт заселения</div>
+  </div>
+  <div class="shelf">
+    <a href="Полка_2/README.md">Полка вторая</a>
+    <p>Свободна. Следующая книга дома займёт её.</p>
+    <div class="count">книг: 0</div>
+  </div>
+  <div class="shelf">
+    <a href="Полка_3/README.md">Полка третья</a>
+    <p>Свободна.</p>
+    <div class="count">книг: 0</div>
+  </div>
+  <div class="shelf">
+    <a href="Полка_4/README.md">Полка четвёртая</a>
+    <p>Свободна.</p>
+    <div class="count">книг: 0</div>
+  </div>
+  <div class="shelf">
+    <a href="Полка_5/README.md">Полка пятая</a>
+    <p>Свободна.</p>
+    <div class="count">книг: 0</div>
+  </div>
+  <div class="shelf">
+    <a href="Полка_6/README.md">Полка шестая</a>
+    <p>Дно шкафа. Сюда переезжают книги, когда полки выше переполнены.</p>
+    <div class="count">книг: 0</div>
+  </div>
+
+  <div class="note">Правило шкафа: книга живёт в своей папке, а не россыпью на полке. Полных полок — шесть. Переполнение — переезд от Полки 1 к Полке 6.</div>
+  <footer>Академия Изо · Кладовая · 1 января 2027</footer>
+</div>
+</body>
+</html>
