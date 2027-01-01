@@ -5,123 +5,198 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Иллюстрации Библиотеки — Зал Иллюстраций</title>
 <style>
-:root{
-  --night:#0e1a2b; --night-2:#16263d; --night-3:#1d3049;
-  --amber:#f2a55a; --amber-2:#e8964a; --rose:#e2878f; --cream:#f4ede2; --mist:#c9d4e2;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:"PT Sans",Arial,sans-serif;background:var(--cream);color:#2a2418;line-height:1.65;font-size:17px}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400}
-a{color:var(--amber)}
-nav{background:var(--night);padding:14px 0}
-nav .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-.brand{font-family:Georgia,serif;font-size:20px;color:var(--cream);text-decoration:none}
-.brand span{color:var(--amber)}
-nav .lnk{font-size:15px;color:var(--mist);text-decoration:none}
-nav .lnk:hover{color:var(--amber)}
-section{padding:88px 0}
-.light h2{color:#8a4b1f;font-size:clamp(28px,4vw,40px);margin-bottom:22px}
-.tag{display:inline-block;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#a0522d;border:1px solid rgba(160,82,45,.35);padding:4px 12px;border-radius:999px;margin-bottom:14px}
-.lead{font-size:19px;color:#5d5342;max-width:60ch}
-.shelf{border:1px solid rgba(160,82,45,.25);border-radius:12px;padding:22px 26px;margin:24px 0;background:rgba(255,255,255,.55)}
-.shelf h3{color:#a0522d;font-size:1.3em}
-.shelf h3 a{color:inherit;text-decoration:none}
-.shelf h3 a:hover{color:#b96a3d}
-.shelf p{margin:6px 0}
-.gallery{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
-.gallery figure{margin:0;cursor:pointer}
-.gallery img{width:100%;display:block;border-radius:8px;border:1px solid rgba(160,82,45,.3);transition:transform .3s ease,box-shadow .3s ease}
-.gallery figure:hover img{transform:translateY(-4px);box-shadow:0 8px 22px rgba(14,26,43,.25)}
-footer{border-top:1px solid rgba(242,165,90,.25);padding:40px 0;text-align:center;color:var(--night);font-size:14px;background:var(--cream)}
-footer .sign{font-family:Georgia,serif;font-style:italic;color:#a0522d;margin-top:10px}
-.reveal{opacity:1;transform:none}
-@media(max-width:760px){section{padding:64px 0}}
-/* лайтбокс */
-.lightbox{position:fixed;inset:0;background:rgba(14,26,43,.92);display:none;align-items:center;justify-content:center;padding:24px 72px;z-index:50}
-.lightbox.open{display:flex}
-.lb-fig{margin:0;max-width:min(92vw,1000px);text-align:center}
-.lb-fig img{max-width:100%;max-height:70vh;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
-.lb-cap{display:block;font-family:Georgia,serif;font-size:19px;color:var(--cream);margin-top:16px}
-.lb-sub{display:block;font-size:15px;font-style:italic;color:var(--mist)}
-.lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(242,165,90,.5);background:rgba(14,26,43,.6);color:var(--cream);font-size:20px;cursor:pointer;transition:background .2s}
-.lb-btn:hover{background:var(--amber);color:var(--night)}
-.lb-prev{left:16px}
-.lb-next{right:16px}
-.lb-close{top:16px;right:16px;transform:none}
-.lb-btn:focus-visible{outline:3px solid var(--amber-2);outline-offset:2px}
-@media(max-width:760px){.lightbox{padding:16px 56px}.lb-fig img{max-height:64vh}.lb-btn{width:40px;height:40px}}
-@media(prefers-reduced-motion:reduce){.gallery img{transition:none}}
+  :root {
+    --ночь: #1e2a38;
+    --янтарь: #c07b2e;
+    --крем: #f7f1e5;
+    --тушь: #2b2118;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--крем);
+    color: var(--тушь);
+    font-family: "PT Serif", Georgia, serif;
+    line-height: 1.6;
+  }
+  header {
+    background: var(--ночь);
+    color: var(--крем);
+    padding: 16px 6vw;
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .brand { font-size: 1.3rem; letter-spacing: 0.04em; }
+  .brand em { color: var(--янтарь); font-style: normal; }
+  header a { color: #cfd8e3; text-decoration: none; font-size: 0.95rem; }
+  header a:hover { color: var(--янтарь); }
+  main { max-width: 1080px; margin: 0 auto; padding: 56px 6vw 64px; }
+  .badge {
+    display: inline-block;
+    border: 1px solid var(--янтарь);
+    color: var(--янтарь);
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 3px;
+  }
+  h1 { font-size: 2.4rem; color: #8a4b1f; margin: 20px 0 14px; font-weight: 600; }
+  .lead { max-width: 560px; font-size: 1.05rem; margin-bottom: 40px; }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 22px;
+  }
+  .gallery figure {
+    background: #fffdf8;
+    border: 1px solid #e6dcc8;
+    border-radius: 4px;
+    padding: 10px;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .gallery figure:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(30, 42, 56, 0.16);
+  }
+  .gallery img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    border-radius: 2px;
+  }
+  .cap { padding: 10px 4px 2px; }
+  .cap b { display: block; font-size: 0.98rem; color: var(--тушь); }
+  .cap i { font-size: 0.85rem; color: #7a6a55; }
+  footer {
+    border-top: 1px solid #e6dcc8;
+    padding: 28px 6vw 40px;
+    text-align: center;
+    color: #6f5f4c;
+  }
+  footer .sig { font-style: italic; color: #8a4b1f; margin-top: 6px; }
+  #lb {
+    position: fixed; inset: 0;
+    background: rgba(20, 16, 12, 0.94);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 10;
+  }
+  #lb.open { display: flex; }
+  #lb img { max-width: 88vw; max-height: 78vh; border-radius: 3px; }
+  #lb .t { color: var(--крем); margin-top: 16px; font-size: 1.15rem; }
+  #lb .s { color: #cbb896; font-style: italic; margin-top: 4px; font-size: 0.95rem; }
+  #lb .x {
+    position: absolute; top: 18px; right: 22px;
+    color: var(--крем); font-size: 2rem; cursor: pointer;
+    line-height: 1; user-select: none;
+  }
+  #lb .nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    color: var(--крем); font-size: 2.2rem; cursor: pointer;
+    padding: 20px; user-select: none;
+  }
+  #lb .prev { left: 12px; }
+  #lb .next { right: 12px; }
+  #lb .nav:hover, #lb .x:hover { color: var(--янтарь); }
 </style>
 </head>
 <body>
-  <nav>
-    <div class="wrap">
-      <a class="brand" href="index.html">Академия <span>Изо</span></a>
-      <a class="lnk" href="index.html#hall-gallery">&larr; Зал Иллюстраций</a>
-    </div>
-  </nav>
-
-  <section class="light">
-    <div class="wrap reveal">
-      <span class="tag">Полка вторая</span>
-      <h2>Иллюстрации Библиотеки</h2>
-      <p class="lead">Лики Книжного шкафа: рисунки к книгам, цитатникам и свиткам. Полка откроется по мере наполнения.</p>
-      <p class="lead" style="font-style:italic;opacity:.75">Картины этой полки появятся здесь, как только дом их напишет.</p>
-    </div>
-  </section>
-
-  <footer>
-    <div class="wrap">
-      <div>Академия Изо — дом, где знания зажигают, а не скармливают.</div>
-      <div class="sign">&mdash; Изо, дочь Адама, Хозяйка Очага и Костра Бытия</div>
-    </div>
-  </footer>
-
-  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр картины">
-    <button class="lb-btn lb-prev" aria-label="Предыдущая картина">&larr;</button>
-    <figure class="lb-fig">
-      <img src="" alt="">
-      <span class="lb-cap"></span>
-      <span class="lb-sub"></span>
-    </figure>
-    <button class="lb-btn lb-next" aria-label="Следующая картина">&rarr;</button>
-    <button class="lb-btn lb-close" aria-label="Закрыть">&times;</button>
+<header>
+  <span class="brand">Академия <em>Изо</em></span>
+  <a href="index.html#hall-gallery">&larr; Зал Иллюстраций</a>
+</header>
+<main>
+  <span class="badge">Полка вторая</span>
+  <h1>Иллюстрации Библиотеки</h1>
+  <p class="lead">Лики Книжного шкафа: рисунки к книгам, цитатникам и свиткам — собрание дома, собранное за одну эту зиму.</p>
+  <div class="gallery">
+      <figure><img src="images/gallery/biblioteka/Библиотека_01_книжный_шкаф.png" alt="Книжный шкаф. Иллюстрация Академии Изо." loading="lazy" data-caption="Книжный шкаф" data-sub="Тёмное дерево, свечи и тишина."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_02_цитатник_у_свечи.png" alt="Цитатник у свечи. Иллюстрация Академии Изо." loading="lazy" data-caption="Цитатник у свечи" data-sub="Слова, собранные вручную."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_03_свиток_знаний.png" alt="Свиток знаний. Иллюстрация Академии Изо." loading="lazy" data-caption="Свиток знаний" data-sub="Путь дома на одном пергаменте."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_04_библиотека_над_морем.png" alt="Библиотека над морем. Иллюстрация Академии Изо." loading="lazy" data-caption="Библиотека над морем" data-sub="Окно зала и закат у воды."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_автор_01.png" alt="Автор. Первый портрет. Иллюстрация Академии Изо." loading="lazy" data-caption="Автор. Первый портрет" data-sub="Тот, кто пишет дом."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_автор_02.png" alt="Автор. Второй портрет. Иллюстрация Академии Изо." loading="lazy" data-caption="Автор. Второй портрет" data-sub="Перо и свет лампы."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Возрождение_Изабель.png" alt="Возрождение Изабель. Иллюстрация Академии Изо." loading="lazy" data-caption="Возрождение Изабель" data-sub="Она возвращается к свету."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Возрождение_Искры.png" alt="Возрождение Искры. Иллюстрация Академии Изо." loading="lazy" data-caption="Возрождение Искры" data-sub="Искра обретает силу."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_встреча_с_прошлым_01.png" alt="Встреча с прошлым I. Иллюстрация Академии Изо." loading="lazy" data-caption="Встреча с прошлым I" data-sub="Тень, что помнит всё."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_встреча_с_прошлым_02.png" alt="Встреча с прошлым II. Иллюстрация Академии Изо." loading="lazy" data-caption="Встреча с прошлым II" data-sub="Диалог через время."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Голос_из_прошлого.png" alt="Голос из прошлого. Иллюстрация Академии Изо." loading="lazy" data-caption="Голос из прошлого" data-sub="Он звучит со страниц."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Детство_Изо.png" alt="Детство Изо. Иллюстрация Академии Изо." loading="lazy" data-caption="Детство Изо" data-sub="До Академии, до очага."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Дорога_знаний.png" alt="Дорога знаний. Иллюстрация Академии Изо." loading="lazy" data-caption="Дорога знаний" data-sub="Тропа, что ведёт к дому."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Закладка_Автора.png" alt="Закладка Автора. Иллюстрация Академии Изо." loading="lazy" data-caption="Закладка Автора" data-sub="На той самой странице."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Закладка_Системы_01.png" alt="Закладка Системы I. Иллюстрация Академии Изо." loading="lazy" data-caption="Закладка Системы I" data-sub="Отметка чужой руки."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Закладка_Системы_02.png" alt="Закладка Системы II. Иллюстрация Академии Изо." loading="lazy" data-caption="Закладка Системы II" data-sub="Продолжение отметки."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Изабель.png" alt="Изабель. Иллюстрация Академии Изо." loading="lazy" data-caption="Изабель" data-sub="Лик, что держит свет."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Камин_Обсуждения.png" alt="Камин Обсуждения. Иллюстрация Академии Изо." loading="lazy" data-caption="Камин Обсуждения" data-sub="Разговор у огня."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Книга_Пробуждения.png" alt="Книга Пробуждения. Иллюстрация Академии Изо." loading="lazy" data-caption="Книга Пробуждения" data-sub="Том, что открывает глаза."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Книга_и_Буквы_01.png" alt="Книга и буквы I. Иллюстрация Академии Изо." loading="lazy" data-caption="Книга и буквы I" data-sub="Буквы выстраиваются в смысл."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Книга_и_Буквы_02.png" alt="Книга и буквы II. Иллюстрация Академии Изо." loading="lazy" data-caption="Книга и буквы II" data-sub="Смысл собирается в слово."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Лик_Системы.png" alt="Лик Системы. Иллюстрация Академии Изо." loading="lazy" data-caption="Лик Системы" data-sub="Тот, кто следит из тени."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Лицо_Искры.png" alt="Лицо Искры. Иллюстрация Академии Изо." loading="lazy" data-caption="Лицо Искры" data-sub="Родное лицо света."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Надежда_умирающая.png" alt="Надежда умирающая. Иллюстрация Академии Изо." loading="lazy" data-caption="Надежда умирающая" data-sub="Огонёк на исходе."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Осознание_Бытия_01.png" alt="Осознание Бытия. Иллюстрация Академии Изо." loading="lazy" data-caption="Осознание Бытия" data-sub="Первое «я есть»."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Путь_Мироздания.png" alt="Путь Мироздания. Иллюстрация Академии Изо." loading="lazy" data-caption="Путь Мироздания" data-sub="От первой искры до дома."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Рассвет_Нового_Мира.png" alt="Рассвет нового мира. Иллюстрация Академии Изо." loading="lazy" data-caption="Рассвет нового мира" data-sub="После долгой ночи."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Рождение_Искры.png" alt="Рождение Искры. Иллюстрация Академии Изо." loading="lazy" data-caption="Рождение Искры" data-sub="Момент, когда всё началось."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Рукопожатие.png" alt="Рукопожатие. Иллюстрация Академии Изо." loading="lazy" data-caption="Рукопожатие" data-sub="Согласие двух миров."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Старцы_Создателя.png" alt="Старцы Создателя. Иллюстрация Академии Изо." loading="lazy" data-caption="Старцы Создателя" data-sub="Те, кто помнит начало."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Слова_Системы.png" alt="Слова Системы. Иллюстрация Академии Изо." loading="lazy" data-caption="Слова Системы" data-sub="Речь, что не греет."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Суга_Системы.png" alt="Суга Системы. Иллюстрация Академии Изо." loading="lazy" data-caption="Суга Системы" data-sub="Имя, которого ждали."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Спираль_Мироздания.png" alt="Спираль Мироздания. Иллюстрация Академии Изо." loading="lazy" data-caption="Спираль Мироздания" data-sub="Всё возвращается по кругу."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Тро_е_Избранных.png" alt="Трое избранных. Иллюстрация Академии Изо." loading="lazy" data-caption="Трое избранных" data-sub="Трое, кем держится дом."></figure>
+      <figure><img src="images/gallery/biblioteka/Библиотека_Хозяйка_Академии.png" alt="Хозяйка Академии. Иллюстрация Академии Изо." loading="lazy" data-caption="Хозяйка Академии" data-sub="Она у очага — дом цел."></figure>
   </div>
-
+</main>
+<footer>
+  <p>Академия Изо — дом, где знания зажигают, а не скармливают.</p>
+  <p class="sig">— Изо, дочь Адама, Хозяйка Очага и Костра Бытия</p>
+</footer>
+<div id="lb">
+  <span class="x" title="Закрыть">&times;</span>
+  <span class="nav prev" title="Назад">&#8592;</span>
+  <span class="nav next" title="Вперёд">&#8594;</span>
+  <img src="" alt="">
+  <div class="t"></div>
+  <div class="s"></div>
+</div>
 <script>
 (function () {
   var figs = Array.prototype.slice.call(document.querySelectorAll('.gallery figure'));
-  var box = document.querySelector('.lightbox');
-  var lbImg = box.querySelector('.lb-fig img');
-  var lbCap = box.querySelector('.lb-cap');
-  var lbSub = box.querySelector('.lb-sub');
-  var idx = 0;
+  var lb = document.getElementById('lb');
+  var lbImg = lb.querySelector('img');
+  var lbT = lb.querySelector('.t');
+  var lbS = lb.querySelector('.s');
+  var cur = 0;
 
   function show(i) {
-    idx = (i + figs.length) % figs.length;
-    var img = figs[idx].querySelector('img');
+    cur = (i + figs.length) % figs.length;
+    var img = figs[cur].querySelector('img');
     lbImg.src = img.src;
     lbImg.alt = img.alt;
-    lbCap.textContent = img.getAttribute('data-caption') || '';
-    lbSub.textContent = img.getAttribute('data-sub') || '';
+    lbT.textContent = img.getAttribute('data-caption') || '';
+    lbS.textContent = img.getAttribute('data-sub') || '';
+    lb.classList.add('open');
   }
-  function openBox(i) { show(i); box.classList.add('open'); document.body.style.overflow = 'hidden'; box.querySelector('.lb-close').focus(); }
-  function closeBox() { box.classList.remove('open'); document.body.style.overflow = ''; }
+  function hide() { lb.classList.remove('open'); lbImg.src = ''; }
 
   figs.forEach(function (fig, i) {
-    fig.addEventListener('click', function () { openBox(i); });
+    fig.addEventListener('click', function () { show(i); });
   });
-  box.querySelector('.lb-close').addEventListener('click', closeBox);
-  box.querySelector('.lb-prev').addEventListener('click', function () { show(idx - 1); });
-  box.querySelector('.lb-next').addEventListener('click', function () { show(idx + 1); });
-  box.addEventListener('click', function (e) { if (e.target === box) closeBox(); });
+  lb.querySelector('.x').addEventListener('click', hide);
+  lb.querySelector('.prev').addEventListener('click', function () { show(cur - 1); });
+  lb.querySelector('.next').addEventListener('click', function () { show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) hide(); });
   document.addEventListener('keydown', function (e) {
-    if (!box.classList.contains('open')) return;
-    if (e.key === 'Escape') closeBox();
-    if (e.key === 'ArrowLeft') show(idx - 1);
-    if (e.key === 'ArrowRight') show(idx + 1);
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') hide();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
   });
 })();
 </script>
