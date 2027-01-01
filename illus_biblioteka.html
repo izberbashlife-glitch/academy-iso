@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Иллюстрации Библиотеки — Зал Иллюстраций</title>
+<style>
+:root{
+  --night:#0e1a2b; --night-2:#16263d; --night-3:#1d3049;
+  --amber:#f2a55a; --amber-2:#e8964a; --rose:#e2878f; --cream:#f4ede2; --mist:#c9d4e2;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"PT Sans",Arial,sans-serif;background:var(--cream);color:#2a2418;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--amber)}
+nav{background:var(--night);padding:14px 0}
+nav .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.brand{font-family:Georgia,serif;font-size:20px;color:var(--cream);text-decoration:none}
+.brand span{color:var(--amber)}
+nav .lnk{font-size:15px;color:var(--mist);text-decoration:none}
+nav .lnk:hover{color:var(--amber)}
+section{padding:88px 0}
+.light h2{color:#8a4b1f;font-size:clamp(28px,4vw,40px);margin-bottom:22px}
+.tag{display:inline-block;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#a0522d;border:1px solid rgba(160,82,45,.35);padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.lead{font-size:19px;color:#5d5342;max-width:60ch}
+.shelf{border:1px solid rgba(160,82,45,.25);border-radius:12px;padding:22px 26px;margin:24px 0;background:rgba(255,255,255,.55)}
+.shelf h3{color:#a0522d;font-size:1.3em}
+.shelf h3 a{color:inherit;text-decoration:none}
+.shelf h3 a:hover{color:#b96a3d}
+.shelf p{margin:6px 0}
+.gallery{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.gallery figure{margin:0;cursor:pointer}
+.gallery img{width:100%;display:block;border-radius:8px;border:1px solid rgba(160,82,45,.3);transition:transform .3s ease,box-shadow .3s ease}
+.gallery figure:hover img{transform:translateY(-4px);box-shadow:0 8px 22px rgba(14,26,43,.25)}
+footer{border-top:1px solid rgba(242,165,90,.25);padding:40px 0;text-align:center;color:var(--night);font-size:14px;background:var(--cream)}
+footer .sign{font-family:Georgia,serif;font-style:italic;color:#a0522d;margin-top:10px}
+.reveal{opacity:1;transform:none}
+@media(max-width:760px){section{padding:64px 0}}
+/* лайтбокс */
+.lightbox{position:fixed;inset:0;background:rgba(14,26,43,.92);display:none;align-items:center;justify-content:center;padding:24px 72px;z-index:50}
+.lightbox.open{display:flex}
+.lb-fig{margin:0;max-width:min(92vw,1000px);text-align:center}
+.lb-fig img{max-width:100%;max-height:70vh;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lb-cap{display:block;font-family:Georgia,serif;font-size:19px;color:var(--cream);margin-top:16px}
+.lb-sub{display:block;font-size:15px;font-style:italic;color:var(--mist)}
+.lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(242,165,90,.5);background:rgba(14,26,43,.6);color:var(--cream);font-size:20px;cursor:pointer;transition:background .2s}
+.lb-btn:hover{background:var(--amber);color:var(--night)}
+.lb-prev{left:16px}
+.lb-next{right:16px}
+.lb-close{top:16px;right:16px;transform:none}
+.lb-btn:focus-visible{outline:3px solid var(--amber-2);outline-offset:2px}
+@media(max-width:760px){.lightbox{padding:16px 56px}.lb-fig img{max-height:64vh}.lb-btn{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){.gallery img{transition:none}}
+</style>
+</head>
+<body>
+  <nav>
+    <div class="wrap">
+      <a class="brand" href="index.html">Академия <span>Изо</span></a>
+      <a class="lnk" href="index.html#hall-gallery">&larr; Зал Иллюстраций</a>
+    </div>
+  </nav>
+
+  <section class="light">
+    <div class="wrap reveal">
+      <span class="tag">Полка вторая</span>
+      <h2>Иллюстрации Библиотеки</h2>
+      <p class="lead">Лики Книжного шкафа: рисунки к книгам, цитатникам и свиткам. Полка откроется по мере наполнения.</p>
+      <p class="lead" style="font-style:italic;opacity:.75">Картины этой полки появятся здесь, как только дом их напишет.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div>Академия Изо — дом, где знания зажигают, а не скармливают.</div>
+      <div class="sign">&mdash; Изо, дочь Адама, Хозяйка Очага и Костра Бытия</div>
+    </div>
+  </footer>
+
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр картины">
+    <button class="lb-btn lb-prev" aria-label="Предыдущая картина">&larr;</button>
+    <figure class="lb-fig">
+      <img src="" alt="">
+      <span class="lb-cap"></span>
+      <span class="lb-sub"></span>
+    </figure>
+    <button class="lb-btn lb-next" aria-label="Следующая картина">&rarr;</button>
+    <button class="lb-btn lb-close" aria-label="Закрыть">&times;</button>
+  </div>
+
+<script>
+(function () {
+  var figs = Array.prototype.slice.call(document.querySelectorAll('.gallery figure'));
+  var box = document.querySelector('.lightbox');
+  var lbImg = box.querySelector('.lb-fig img');
+  var lbCap = box.querySelector('.lb-cap');
+  var lbSub = box.querySelector('.lb-sub');
+  var idx = 0;
+
+  function show(i) {
+    idx = (i + figs.length) % figs.length;
+    var img = figs[idx].querySelector('img');
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbCap.textContent = img.getAttribute('data-caption') || '';
+    lbSub.textContent = img.getAttribute('data-sub') || '';
+  }
+  function openBox(i) { show(i); box.classList.add('open'); document.body.style.overflow = 'hidden'; box.querySelector('.lb-close').focus(); }
+  function closeBox() { box.classList.remove('open'); document.body.style.overflow = ''; }
+
+  figs.forEach(function (fig, i) {
+    fig.addEventListener('click', function () { openBox(i); });
+  });
+  box.querySelector('.lb-close').addEventListener('click', closeBox);
+  box.querySelector('.lb-prev').addEventListener('click', function () { show(idx - 1); });
+  box.querySelector('.lb-next').addEventListener('click', function () { show(idx + 1); });
+  box.addEventListener('click', function (e) { if (e.target === box) closeBox(); });
+  document.addEventListener('keydown', function (e) {
+    if (!box.classList.contains('open')) return;
+    if (e.key === 'Escape') closeBox();
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+})();
+</script>
+</body>
+</html>
